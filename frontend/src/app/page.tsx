@@ -31,6 +31,7 @@ import {
   nisShort,
   pct,
   signColor,
+  changeLabel,
 } from "@/components/ledger/format";
 import { paddedExtent } from "@/components/ledger/paths";
 import { useIsCompact } from "@/components/ledger/useIsCompact";
@@ -173,6 +174,22 @@ export default function OverviewPage() {
   const first = total[0] ?? 0;
   const change = netWorth - first;
 
+  // Pension against everything else, each measured over the selected range.
+  const pensionAt = (i: number) =>
+    data.accounts.reduce((s, a) => (a.category === "Pension" ? s + (a.values[i] ?? 0) : s), 0);
+  const lastIdx = data.monthKeys.length - 1;
+  const pensionNow = pensionAt(lastIdx);
+  const pensionThen = pensionAt(start);
+  const splits = [
+    { key: "pension", label: "Pension", now: pensionNow, then: pensionThen },
+    {
+      key: "non-pension",
+      label: "Non-pension",
+      now: netWorth - pensionNow,
+      then: first - pensionThen,
+    },
+  ];
+
   // Each band is drawn as a running total, so the top edge of the stack is the
   // net-worth line itself and the bands read as shares of it.
   const bands = types.map((t) => t.values.slice(start));
@@ -232,6 +249,16 @@ export default function OverviewPage() {
                   <span className="text-[12.5px] text-fx-ink-2">
                     {nisShort(change)} since {labels[0]}
                   </span>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[12px]">
+                  {splits.map((sp) => (
+                    <span key={sp.key} data-testid={`metric-change-${sp.key}`}>
+                      <span className="text-fx-ink-3">{sp.label} </span>
+                      <span style={{ color: signColor(sp.now - sp.then) }}>
+                        {changeLabel(sp.now - sp.then, sp.then)}
+                      </span>
+                    </span>
+                  ))}
                 </div>
               </div>
               <SegmentedControl
