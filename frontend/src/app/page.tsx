@@ -32,6 +32,7 @@ import {
   pct,
   signColor,
   changeLabel,
+  nisDelta,
 } from "@/components/ledger/format";
 import { paddedExtent } from "@/components/ledger/paths";
 import { useIsCompact } from "@/components/ledger/useIsCompact";
@@ -247,7 +248,7 @@ export default function OverviewPage() {
                     {pct(first ? (change / Math.abs(first)) * 100 : 0)}
                   </span>
                   <span className="text-[12.5px] text-fx-ink-2">
-                    {nisShort(change)} since {labels[0]}
+                    {nisDelta(change)} since {labels[0]}
                   </span>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[12px]">
@@ -301,7 +302,7 @@ export default function OverviewPage() {
                       { label: "Net worth", value: nis(total[i]), color: "var(--fx-accent)" },
                       {
                         label: i > 0 ? "Change on month" : "Start of range",
-                        value: i > 0 ? nisShort(total[i] - total[i - 1]) : "—",
+                        value: i > 0 ? nisDelta(total[i] - total[i - 1]) : "—",
                         color: "transparent",
                       },
                     ]

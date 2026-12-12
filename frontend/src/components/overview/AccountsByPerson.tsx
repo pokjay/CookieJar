@@ -7,6 +7,7 @@ import AxisTicks from "@/components/ledger/AxisTicks";
 import { paddedExtent } from "@/components/ledger/paths";
 import {
   changeLabel,
+  nisDelta,
   monthLabelShort,
   nis,
   nisShort,
@@ -243,7 +244,7 @@ export default function AccountsByPerson({
                                 { label: "Balance", value: nis(window[i]), color: accentColor },
                                 {
                                   label: "Change on month",
-                                  value: prev === undefined ? "—" : nisShort(window[i] - prev),
+                                  value: prev === undefined ? "—" : nisDelta(window[i] - prev),
                                   color: "transparent",
                                 },
                               ];
