@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [0.17.0](https://github.com/pokjay/CookieJar/compare/v0.16.0...v0.17.0) (2026-12-12)
+
+
+### Features
+
+* **overview:** show ₪ change next to % and split range change by pension ([#188](https://github.com/pokjay/CookieJar/issues/188)) ([b72e383](https://github.com/pokjay/CookieJar/commit/b72e3832f51fdafeb99ee188eb9ad9a504168bac))
+
 ## [0.16.0](https://github.com/pokjay/CookieJar/compare/v0.15.1...v0.16.0) (2026-11-04)
 
 
