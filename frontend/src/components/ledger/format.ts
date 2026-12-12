@@ -17,6 +17,17 @@ export function nisShort(value: number, masked = false): string {
   return `${sign}${SHEKEL}${Math.round(abs).toLocaleString("en-US")}`;
 }
 
+/** Signed compact delta: +₪12k / −₪930 / ₪0. */
+export function nisDelta(value: number, masked = false): string {
+  if (masked) return "••••••";
+  return (value > 0 ? "+" : "") + nisShort(value);
+}
+
+/** "+₪12k · +3.7%" — a change against its starting value, both ways at once. */
+export function changeLabel(change: number, base: number): string {
+  return `${nisDelta(change)} · ${pct(base ? (change / Math.abs(base)) * 100 : 0)}`;
+}
+
 export function pct(value: number): string {
   if (!isFinite(value)) return "—";
   const sign = value > 0 ? "+" : value < 0 ? MINUS : "";

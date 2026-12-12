@@ -18,6 +18,14 @@ test.describe("Overview page", () => {
       await expect(page.getByTestId("chart-networth").locator("svg path").first()).toBeVisible();
     });
 
+    test("shows the range change split into pension and non-pension", async ({ page }) => {
+      for (const key of ["pension", "non-pension"]) {
+        await expect(page.getByTestId(`metric-change-${key}`)).toHaveText(
+          /(Pension|Non-pension) [+−]?₪[\d,.]+[kM]? · [+−]?[\d.]+%/
+        );
+      }
+    });
+
     test("switching range keeps the same latest net worth", async ({ page }) => {
       await page.getByRole("button", { name: "6M", exact: true }).click();
       await expect(page.getByTestId("metric-total-value")).toHaveText(EXPECTED.total);
@@ -69,6 +77,13 @@ test.describe("Overview page", () => {
       await expect(
         page.getByTestId(/^account-row-Morticia::acct-/).filter({ hasText: "Pension · " }).first()
       ).toBeVisible();
+    });
+
+    test("person headers and rows show the change in ₪ alongside %", async ({ page }) => {
+      const delta = /^[+−]?₪[\d,.]+[kM]? · [+−]?[\d.]+%/;
+      await expect(page.getByTestId("account-group-Morticia-change")).toHaveText(delta);
+      await page.getByTestId("account-group-Morticia").click();
+      await expect(page.getByTestId("account-row-Morticia::Pension-change")).toHaveText(delta);
     });
 
     test("expanded row shows the range's starting balance", async ({ page }) => {

@@ -5,7 +5,15 @@ import { Sparkline, StatTile } from "@/components/ledger/ui";
 import InteractiveChart from "@/components/ledger/InteractiveChart";
 import AxisTicks from "@/components/ledger/AxisTicks";
 import { paddedExtent } from "@/components/ledger/paths";
-import { monthLabelShort, nis, nisShort, pct, signColor } from "@/components/ledger/format";
+import {
+  changeLabel,
+  nisDelta,
+  monthLabelShort,
+  nis,
+  nisShort,
+  pct,
+  signColor,
+} from "@/components/ledger/format";
 import { keyToYearMonth } from "@/components/spending/model";
 import { groupByCategory, type AccountSeries, type AccountsData } from "./accounts";
 
@@ -118,10 +126,11 @@ export default function AccountsByPerson({
                   {nis(total)}
                 </span>
                 <span
+                  data-testid={`account-group-${person}-change`}
                   className="mt-1 block text-[11.5px]"
                   style={{ color: signColor(total - then) }}
                 >
-                  {pct(then ? ((total - then) / then) * 100 : 0)} · {rangeLabel}
+                  {changeLabel(total - then, then)} · {rangeLabel}
                 </span>
               </span>
               <span className="w-4 flex-none text-center text-[11px] text-fx-ink-3">
@@ -178,10 +187,11 @@ export default function AccountsByPerson({
                           {nis(row.balance)}
                         </span>
                         <span
-                          className="mt-1 block text-[11px]"
+                          data-testid={`account-row-${row.key}-change`}
+                          className="mt-1 block whitespace-nowrap text-[11px]"
                           style={{ color: signColor(rangeChange) }}
                         >
-                          {pct(row.values[start] ? (rangeChange / row.values[start]) * 100 : 0)}
+                          {changeLabel(rangeChange, row.values[start] ?? 0)}
                         </span>
                       </span>
                       <span className="w-4 flex-none text-center text-[11px] text-fx-ink-3">
@@ -234,7 +244,7 @@ export default function AccountsByPerson({
                                 { label: "Balance", value: nis(window[i]), color: accentColor },
                                 {
                                   label: "Change on month",
-                                  value: prev === undefined ? "—" : nisShort(window[i] - prev),
+                                  value: prev === undefined ? "—" : nisDelta(window[i] - prev),
                                   color: "transparent",
                                 },
                               ];
